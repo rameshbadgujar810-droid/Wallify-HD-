@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallify HD</title>
+    <style>
+        :root {
+            --bg-main: #121214;
+            --surface: #1e1e24;
+            --primary: #8b5cf6;
+            --primary-hover: #7c3aed;
+            --text-main: #ffffff;
+            --text-muted: #a1a1aa;
+            --border: #27272a;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .app-container {
+            width: 100%;
+            max-width: 420px;
+            background: var(--bg-main);
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: var(--text-main);
+        }
+        .limit-badge {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        .limit-badge span {
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .studio-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+        .studio-card h3 {
+            font-size: 15px;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+        .prompt-input {
+            width: 100%;
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+            color: var(--text-main);
+            font-size: 14px;
+            resize: none;
+            height: 80px;
+            outline: none;
+            margin-bottom: 12px;
+        }
+        .prompt-input:focus {
+            border-color: var(--primary);
+        }
+        .generate-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .generate-btn:hover {
+            background: var(--primary-hover);
+        }
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .wallpaper-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .wallpaper-item {
+            position: relative;
+            background: var(--surface);
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 9/16;
+            border: 1px solid var(--border);
+        }
+        .wallpaper-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .action-container {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            right: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .download-btn {
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 6px;
+            padding: 5px;
+            font-size: 10px;
+            cursor: pointer;
+            font-weight: 500;
+            text-align: center;
+        }
+        .set-buttons-row {
+            display: flex;
+            gap: 4px;
+        }
+        .action-btn {
+            flex: 1;
+            background: rgba(139, 92, 246, 0.85);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 6px;
+            padding: 5px 2px;
+            font-size: 9px;
+            cursor: pointer;
+            font-weight: 600;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Header with Daily Limits -->
+        <div class="header">
+            <h1>Wallify HD</h1>
+            <div class="limit-badge">Limits: <span id="limitCount">15</span>/15</div>
+        </div>
+
+        <!-- AI Generator Section -->
+        <div class="studio-card">
+            <h3>✨ AI Generator</h3>
+            <textarea class="prompt-input" id="userPrompt" placeholder="Describe your wallpaper (e.g. Cyberpunk city at night, neon lights)..."></textarea>
+            <button class="generate-btn" onclick="generateWallpaper()">Generate Wallpaper</button>
+        </div>
+
+        <!-- Recent Wallpapers -->
+        <div class="section-title">Recent & Generated</div>
+        <div class="wallpaper-grid" id="wallpaperGrid">
+            <div class="wallpaper-item">
+                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=400" alt="Wallpaper">
+                <div class="action-container">
+                    <button class="download-btn" onclick="alert('Wallpaper Downloaded!')">Download</button>
+                    <div class="set-buttons-row">
+                        <button class="action-btn" onclick="alert('Set as Home Screen!')">Home</button>
+                        <button class="action-btn" onclick="alert('Set as Lock Screen!')">Lock</button>
+                        <button class="action-btn" onclick="alert('Set as Both Screens!')">Both</button>
+                    </div>
+                </div>
+            </div>
+            <div class="wallpaper-item">
+                <img src="https://images.unsplash.com/photo-1579546929518-9e396f3cc809?q=80&w=400" alt="Wallpaper">
+                <div class="action-container">
+                    <button class="download-btn" onclick="alert('Wallpaper Downloaded!')">Download</button>
+                    <div class="set-buttons-row">
+                        <button class="action-btn" onclick="alert('Set as Home Screen!')">Home</button>
+                        <button class="action-btn" onclick="alert('Set as Lock Screen!')">Lock</button>
+                        <button class="action-btn" onclick="alert('Set as Both Screens!')">Both</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let remainingLimits = 15;
+
+        function generateWallpaper() {
+            const promptText = document.getElementById('userPrompt').value.trim();
+            if(!promptText) {
+                alert('Please enter a description first!');
+                return;
+            }
+
+            if(remainingLimits <= 0) {
+                alert('Daily limit reached! Please try again tomorrow.');
+                return;
+            }
+
+            remainingLimits--;
+            document.getElementById('limitCount').innerText = remainingLimits;
+
+            const grid = document.getElementById('wallpaperGrid');
+            const newItem = document.createElement('div');
+            newItem.className = 'wallpaper-item';
+            newItem.innerHTML = `
+                <img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?q=80&w=400" alt="Generated">
+                <div class="action-container">
+                    <button class="download-btn" onclick="alert('Wallpaper Downloaded!')">Download</button>
+                    <div class="set-buttons-row">
+                        <button class="action-btn" onclick="alert('Set as Home Screen!')">Home</button>
+                        <button class="action-btn" onclick="alert('Set as Lock Screen!')">Lock</button>
+                        <button class="action-btn" onclick="alert('Set as Both Screens!')">Both</button>
+                    </div>
+                </div>
+            `;
+            grid.prepend(newItem);
+            document.getElementById('userPrompt').value = '';
+            alert('Wallpaper generated successfully!');
+        }
+    </script>
+</body>
+</html>
